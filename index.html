@@ -1,1 +1,1021 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>京都産業大学 ゲスト様向け 学内ランチ＆カフェ案内</title>
+<style>
+  :root {
+    --primary: #003366;      /* 京産大イメージの深いネイビー */
+    --primary-light: #004c99;
+    --accent: #c59b27;       /* 上品なゴールドアクセント */
+    --accent-bright: #e03131;/* ルート強調用の視認性の高いレッド */
+    --bg: #f4f6f9;
+    --card-bg: #ffffff;
+    --text-main: #222222;
+    --text-sub: #555555;
+    --border: #dce2ec;
+    --tag-guest-bg: #e6f0fa;
+    --tag-guest-text: #003366;
+    --tag-fast-bg: #e8f5e9;
+    --tag-fast-text: #1b5e20;
+    --tag-cafe-bg: #fff8e1;
+    --tag-cafe-text: #8d6e00;
+  }
 
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+    background-color: var(--bg);
+    color: var(--text-main);
+    line-height: 1.6;
+    padding-bottom: 56px;
+  }
+
+  /* ヘッダー */
+  header {
+    background: linear-gradient(135deg, var(--primary) 0%, #002244 100%);
+    color: #ffffff;
+    padding: 24px 16px 32px;
+    text-align: center;
+    border-bottom: 4px solid var(--accent);
+  }
+
+  .header-badge {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    font-size: 11px;
+    padding: 3px 12px;
+    border-radius: 20px;
+    margin-bottom: 10px;
+    letter-spacing: 0.06em;
+  }
+
+  header h1 {
+    font-size: 21px;
+    font-weight: 700;
+    line-height: 1.35;
+    margin-bottom: 8px;
+  }
+
+  header p {
+    font-size: 13.5px;
+    color: #dbe6f5;
+  }
+
+  .container {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 0 14px;
+  }
+
+  /* セクション見出し */
+  .section-title {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--primary);
+    margin: 26px 0 12px;
+    padding-left: 10px;
+    border-left: 4px solid var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  /* 出発地セレクター */
+  .origin-selector-box {
+    background: var(--card-bg);
+    border-radius: 12px;
+    padding: 16px;
+    margin-top: -18px;
+    box-shadow: 0 4px 16px rgba(0, 34, 68, 0.12);
+    border: 1px solid var(--border);
+  }
+
+  .origin-label {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .origin-buttons {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+
+  .origin-btn {
+    appearance: none;
+    border: 1.5px solid var(--border);
+    background: #f9fbfd;
+    color: var(--text-main);
+    border-radius: 8px;
+    padding: 10px 6px;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.2s ease;
+    line-height: 1.3;
+  }
+
+  .origin-btn span {
+    display: block;
+    font-size: 10.5px;
+    font-weight: 400;
+    color: var(--text-sub);
+    margin-top: 2px;
+  }
+
+  .origin-btn.active {
+    background: var(--primary);
+    color: #ffffff;
+    border-color: var(--primary);
+    box-shadow: 0 2px 6px rgba(0, 51, 102, 0.25);
+  }
+
+  .origin-btn.active span {
+    color: #d0e2f7;
+  }
+
+  /* インタラクティブSVGマップカード */
+  .map-card {
+    background: var(--card-bg);
+    border-radius: 12px;
+    padding: 14px;
+    border: 1px solid var(--border);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    scroll-margin-top: 14px;
+  }
+
+  .map-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .map-status-badge {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--primary);
+    background: #eef4fc;
+    padding: 4px 10px;
+    border-radius: 6px;
+    border: 1px solid #cdddf2;
+  }
+
+  .clear-route-btn {
+    appearance: none;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    color: #475569;
+    font-size: 11.5px;
+    padding: 4px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+  }
+
+  .clear-route-btn:hover {
+    background: #f1f5f9;
+  }
+
+  .svg-wrapper {
+    width: 100%;
+    overflow: hidden;
+    border-radius: 10px;
+    background: #eef3f8;
+    border: 1px solid #d0dcea;
+  }
+
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    user-select: none;
+  }
+
+  .map-spot-node {
+    cursor: pointer;
+    transition: transform 0.15s ease;
+  }
+
+  .map-spot-node:hover {
+    opacity: 0.9;
+  }
+
+  .route-path-anim {
+    stroke-dasharray: 10 6;
+    animation: dashFlow 1.2s linear infinite;
+  }
+
+  @keyframes dashFlow {
+    to {
+      stroke-dashoffset: -32;
+    }
+  }
+
+  .map-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 10px;
+    font-size: 11.5px;
+    color: var(--text-sub);
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .legend-dot {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+
+  /* 店舗カード */
+  .spot-list {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .spot-card {
+    background: var(--card-bg);
+    border-radius: 12px;
+    border: 1.5px solid var(--border);
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+    overflow: hidden;
+    scroll-margin-top: 16px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  .spot-card.highlighted {
+    border-color: var(--accent-bright);
+    box-shadow: 0 4px 16px rgba(224, 49, 49, 0.16);
+  }
+
+  .spot-header {
+    padding: 16px 16px 12px;
+    border-bottom: 1px solid #eef1f6;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .spot-header-main {
+    flex: 1;
+  }
+
+  .spot-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+
+  .tag {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 4px;
+  }
+
+  .tag-guest { background: var(--tag-guest-bg); color: var(--tag-guest-text); }
+  .tag-fast { background: var(--tag-fast-bg); color: var(--tag-fast-text); }
+  .tag-cafe { background: var(--tag-cafe-bg); color: var(--tag-cafe-text); }
+
+  .spot-name {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 3px;
+  }
+
+  .spot-building {
+    font-size: 13px;
+    color: var(--text-sub);
+    font-weight: 600;
+  }
+
+  .show-on-map-btn {
+    appearance: none;
+    background: #eef4fc;
+    border: 1px solid #b8d0f0;
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 7px 11px;
+    border-radius: 8px;
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: background 0.15s;
+  }
+
+  .show-on-map-btn:hover {
+    background: #dce9fa;
+  }
+
+  .spot-body {
+    padding: 14px 16px 16px;
+  }
+
+  .spot-desc {
+    font-size: 14px;
+    margin-bottom: 12px;
+    color: #333333;
+  }
+
+  /* 基本情報グリッド */
+  .info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    background: #f8fafc;
+    padding: 10px 12px;
+    border-radius: 8px;
+    margin-bottom: 14px;
+    font-size: 12.5px;
+    border: 1px solid #e6ecf5;
+  }
+
+  .info-item strong {
+    display: block;
+    color: var(--primary);
+    font-size: 11px;
+    margin-bottom: 2px;
+  }
+
+  .crowd-alert {
+    grid-column: 1 / -1;
+    border-top: 1px dashed #d0d9e6;
+    padding-top: 6px;
+    margin-top: 2px;
+    color: #9e2a2b;
+    font-weight: 600;
+    font-size: 12px;
+  }
+
+  /* 道順ガイドボックス（動的切り替え） */
+  .route-box {
+    background: #f0f5fc;
+    border: 1.5px solid #bdd3f0;
+    border-radius: 10px;
+    padding: 12px 14px;
+  }
+
+  .route-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid #d4e3f7;
+  }
+
+  .route-from {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--primary);
+  }
+
+  .route-time {
+    background: var(--primary);
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 2px 10px;
+    border-radius: 12px;
+  }
+
+  .route-steps {
+    list-style: none;
+    counter-reset: step-counter;
+  }
+
+  .route-steps li {
+    counter-increment: step-counter;
+    position: relative;
+    padding-left: 24px;
+    font-size: 13.5px;
+    margin-bottom: 6px;
+    color: #1a2639;
+  }
+
+  .route-steps li:last-child {
+    margin-bottom: 0;
+  }
+
+  .route-steps li::before {
+    content: counter(step-counter);
+    position: absolute;
+    left: 0;
+    top: 2px;
+    width: 17px;
+    height: 17px;
+    background: var(--accent);
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 700;
+    border-radius: 50%;
+    text-align: center;
+    line-height: 17px;
+  }
+
+  /* ワンポイントアドバイス */
+  .tips-card {
+    background: var(--card-bg);
+    border-radius: 12px;
+    padding: 16px;
+    border: 1px solid var(--border);
+  }
+
+  .tips-list {
+    list-style: none;
+  }
+
+  .tips-list li {
+    position: relative;
+    padding-left: 20px;
+    font-size: 13.5px;
+    margin-bottom: 10px;
+  }
+
+  .tips-list li:last-child {
+    margin-bottom: 0;
+  }
+
+  .tips-list li::before {
+    content: "✔";
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  footer {
+    text-align: center;
+    font-size: 12px;
+    color: var(--text-sub);
+    margin-top: 32px;
+    padding: 0 16px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-badge">KYOTO SANGYO UNIVERSITY GUEST GUIDE</div>
+  <h1>京都産業大学<br>学内ランチ＆カフェ案内</h1>
+  <p>公式マップ不要！現在地から迷わず行ける食事スポットガイド</p>
+</header>
+
+<div class="container">
+
+  <!-- 出発地選択 -->
+  <div class="origin-selector-box">
+    <div class="origin-label">📍 現在の出発地点を選択してください（マップと道順が連動します）</div>
+    <div class="origin-buttons" id="originButtons">
+      <button type="button" class="origin-btn active" data-origin="gate">
+        正門・バス停<span>シャトルバス到着口</span>
+      </button>
+      <button type="button" class="origin-btn" data-origin="kamiyama">
+        神山ホール<span>大ホール・講演会場</span>
+      </button>
+      <button type="button" class="origin-btn" data-origin="shinri">
+        真理館・雄飛館<span>講義棟・会議室エリア</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- インタラクティブ・キャンパスマップ -->
+  <h2 class="section-title">キャンパス見取り図・ルート表示</h2>
+  <div class="map-card" id="mapSection">
+    <div class="map-controls">
+      <span class="map-status-badge" id="mapStatusText">🚩 出発地：正門・バス停（お店をタップでルート表示）</span>
+      <button type="button" class="clear-route-btn" id="clearRouteBtn" style="display:none;">全ルート表示に戻す</button>
+    </div>
+
+    <div class="svg-wrapper">
+      <svg id="campusSvg" viewBox="0 0 640 380" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="arrowRed" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#e03131" />
+          </marker>
+          <filter id="dropShadow" x="-10%" y="-10%" width="120%" height="120%">
+            <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#002244" flood-opacity="0.18"/>
+          </filter>
+        </defs>
+
+        <!-- 背景エリア階層（斜面の段差を視覚化） -->
+        <rect x="12" y="12" width="616" height="106" rx="10" fill="#dde8f6" />
+        <text x="24" y="32" font-size="12" font-weight="bold" fill="#003366">【上段エリア】講義棟（真理館・雄飛館）フロア</text>
+
+        <rect x="12" y="128" width="616" height="118" rx="10" fill="#e8eff8" />
+        <text x="24" y="148" font-size="12" font-weight="bold" fill="#003366">【中段エリア】キャンパス中心部（ピロティ・食堂棟フロア）</text>
+
+        <rect x="12" y="256" width="616" height="112" rx="10" fill="#d3e0f0" />
+        <text x="24" y="276" font-size="12" font-weight="bold" fill="#003366">【下段エリア】正門・バスロータリー・神山ホールフロア（標高基準）</text>
+
+        <!-- 通路・動線ベースライン -->
+        <path d="M 105 320 L 495 320" stroke="#ffffff" stroke-width="14" stroke-linecap="round" />
+        <path d="M 105 320 L 105 195" stroke="#ffffff" stroke-width="18" stroke-linecap="round" />
+        <path d="M 105 320 L 105 195" stroke="#c59b27" stroke-width="4" stroke-dasharray="4,4" />
+        <rect x="42" y="242" width="126" height="22" rx="5" fill="#c59b27" />
+        <text x="105" y="257" font-size="11" font-weight="bold" fill="#ffffff" text-anchor="middle">長いエスカレーター</text>
+
+        <path d="M 105 195 L 510 195" stroke="#ffffff" stroke-width="16" stroke-linecap="round" />
+        <text x="360" y="182" font-size="10.5" fill="#4a607a" text-anchor="middle">屋根付き吹き抜け通路（ピロティ）</text>
+
+        <path d="M 510 195 L 510 75" stroke="#ffffff" stroke-width="16" stroke-linecap="round" />
+        <path d="M 510 195 L 510 75" stroke="#c59b27" stroke-width="4" stroke-dasharray="4,4" />
+        <rect x="448" y="114" width="124" height="22" rx="5" fill="#c59b27" />
+        <text x="510" y="129" font-size="11" font-weight="bold" fill="#ffffff" text-anchor="middle">連絡階段・EV</text>
+
+        <path d="M 275 75 L 510 75" stroke="#ffffff" stroke-width="14" stroke-linecap="round" />
+
+        <!-- 建物ランドマーク（出発地候補） -->
+        <g id="node-origin-gate">
+          <rect x="35" y="294" width="140" height="52" rx="8" fill="#475569" stroke="#ffffff" stroke-width="2" />
+          <text x="105" y="316" font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle">正門・バス停</text>
+          <text x="105" y="333" font-size="10" fill="#e2e8f0" text-anchor="middle">シャトルバス到着口</text>
+        </g>
+
+        <g id="node-origin-kamiyama">
+          <rect x="210" y="294" width="140" height="52" rx="8" fill="#475569" stroke="#ffffff" stroke-width="2" />
+          <text x="280" y="316" font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle">神山ホール</text>
+          <text x="280" y="333" font-size="10" fill="#e2e8f0" text-anchor="middle">大ホール・講演会場</text>
+        </g>
+
+        <g id="node-origin-shinri">
+          <rect x="425" y="48" width="170" height="52" rx="8" fill="#475569" stroke="#ffffff" stroke-width="2" />
+          <text x="510" y="70" font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle">真理館・雄飛館エリア</text>
+          <text x="510" y="87" font-size="10" fill="#e2e8f0" text-anchor="middle">講義棟・会議室</text>
+        </g>
+
+        <!-- 動的ルート描画レイヤー -->
+        <g id="routeLayer"></g>
+
+        <!-- 食事スポットピン（クリック可能） -->
+        <g class="map-spot-node" onclick="selectSpotFromMap('spot-heirakukan')" filter="url(#dropShadow)">
+          <rect id="box-spot-heirakukan" x="395" y="290" width="205" height="58" rx="9" fill="#003366" stroke="#ffffff" stroke-width="2.5" />
+          <circle cx="415" cy="319" r="12" fill="#c59b27" />
+          <text x="415" y="323" font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle">1</text>
+          <text x="508" y="314" font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle">並楽館レストラン</text>
+          <text x="508" y="332" font-size="10.5" fill="#ffe082" text-anchor="middle">神山ホール横2F・落ち着き</text>
+        </g>
+
+        <g class="map-spot-node" onclick="selectSpotFromMap('spot-libre')" filter="url(#dropShadow)">
+          <rect id="box-spot-libre" x="155" y="166" width="185" height="58" rx="9" fill="#003366" stroke="#ffffff" stroke-width="2.5" />
+          <circle cx="175" cy="195" r="12" fill="#c59b27" />
+          <text x="175" y="199" font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle">2</text>
+          <text x="258" y="190" font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle">食堂リブレ</text>
+          <text x="258" y="208" font-size="10.5" fill="#ffe082" text-anchor="middle">エスカレーター上すぐ</text>
+        </g>
+
+        <g class="map-spot-node" onclick="selectSpotFromMap('spot-cafe')" filter="url(#dropShadow)">
+          <rect id="box-spot-cafe" x="175" y="46" width="205" height="58" rx="9" fill="#003366" stroke="#ffffff" stroke-width="2.5" />
+          <circle cx="195" cy="75" r="12" fill="#c59b27" />
+          <text x="195" y="79" font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle">3</text>
+          <text x="288" y="70" font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle">雄飛館カフェ・軽食</text>
+          <text x="288" y="88" font-size="10.5" fill="#ffe082" text-anchor="middle">講義棟1F・パン＆コーヒー</text>
+        </g>
+
+        <g class="map-spot-node" onclick="selectSpotFromMap('spot-noodle')" filter="url(#dropShadow)">
+          <rect id="box-spot-noodle" x="365" y="166" width="195" height="58" rx="9" fill="#003366" stroke="#ffffff" stroke-width="2.5" />
+          <circle cx="385" cy="195" r="12" fill="#c59b27" />
+          <text x="385" y="199" font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle">4</text>
+          <text x="472" y="190" font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle">和食・麺処 むすび</text>
+          <text x="472" y="208" font-size="10.5" fill="#ffe082" text-anchor="middle">ピロティ奥・うどん＆丼</text>
+        </g>
+
+        <!-- 現在地バッジ（JSで位置移動） -->
+        <g id="activeOriginBadge" transform="translate(105, 286)">
+          <rect x="-44" y="-14" width="88" height="22" rx="11" fill="#e03131" stroke="#ffffff" stroke-width="2" />
+          <text x="0" y="1" font-size="10.5" font-weight="bold" fill="#ffffff" text-anchor="middle">🚩 現在地</text>
+        </g>
+      </svg>
+    </div>
+
+    <div class="map-legend">
+      <div class="legend-item"><span class="legend-dot" style="background:#e03131;"></span>現在地・歩行ルート</div>
+      <div class="legend-item"><span class="legend-dot" style="background:#003366;"></span>おすすめ食事スポット（タップで詳細へ）</div>
+      <div class="legend-item"><span class="legend-dot" style="background:#c59b27;"></span>エスカレーター・階段（高低差移動）</div>
+    </div>
+  </div>
+
+  <!-- おすすめスポット一覧 -->
+  <h2 class="section-title">ゲスト様におすすめの学内ごはん</h2>
+  <div class="spot-list" id="spotList">
+    <!-- JSで自動描画 -->
+  </div>
+
+  <!-- ワンポイントアドバイス -->
+  <h2 class="section-title">来校ゲスト様向け ワンポイント情報</h2>
+  <div class="tips-card">
+    <ul class="tips-list">
+      <li><strong>昼休みのピーク回避：</strong>12:15〜12:55は講義終わりの学生で各食堂が大変混み合います。11:45頃までの早め入店か、13:05以降のご利用がスムーズです。</li>
+      <li><strong>お支払い方法：</strong>学内食堂・カフェの多くで、現金のほか交通系ICカード（ICOCA・Suica等）やQR決済・電子マネーが利用可能です（※一部券売機は現金・ICのみの場合があります）。</li>
+      <li><strong>高低差の移動について：</strong>京産大は斜面に建つキャンパスのため階段が多いですが、屋根付きエスカレーターや建物内エレベーターを乗り継ぐことで坂道を登らずに移動できます。</li>
+    </ul>
+  </div>
+
+  <footer>
+    ※営業時間やメニュー内容は時期・行事日程により変更される場合があります。<br>
+    京都産業大学 ゲスト来校サポート案内
+  </footer>
+
+</div>
+
+<script>
+  const originConfig = {
+    gate: {
+      name: "正門・バス停",
+      label: "正門・バスロータリーからの道順",
+      x: 105,
+      y: 286
+    },
+    kamiyama: {
+      name: "神山ホール",
+      label: "神山ホールからの道順",
+      x: 280,
+      y: 286
+    },
+    shinri: {
+      name: "真理館・雄飛館",
+      label: "真理館・雄飛館エリアからの道順",
+      x: 510,
+      y: 40
+    }
+  };
+
+  const svgRoutes = {
+    gate: {
+      "spot-heirakukan": "M 105 320 L 395 320",
+      "spot-libre": "M 105 320 L 105 195 L 155 195",
+      "spot-cafe": "M 105 320 L 105 195 L 510 195 L 510 75 L 380 75",
+      "spot-noodle": "M 105 320 L 105 195 L 365 195"
+    },
+    kamiyama: {
+      "spot-heirakukan": "M 280 320 L 395 320",
+      "spot-libre": "M 280 320 L 105 320 L 105 195 L 155 195",
+      "spot-cafe": "M 280 320 L 105 320 L 105 195 L 510 195 L 510 75 L 380 75",
+      "spot-noodle": "M 280 320 L 105 320 L 105 195 L 365 195"
+    },
+    shinri: {
+      "spot-heirakukan": "M 510 75 L 510 195 L 105 195 L 105 320 L 395 320",
+      "spot-libre": "M 510 75 L 510 195 L 340 195",
+      "spot-cafe": "M 510 75 L 380 75",
+      "spot-noodle": "M 510 75 L 510 195 L 460 195 L 460 224"
+    }
+  };
+
+  const spotsData = [
+    {
+      id: "spot-heirakukan",
+      num: "1",
+      name: "並楽館 レストラン（ダイニング）",
+      building: "並楽館 2階（正門・神山ホール近く）",
+      tags: [
+        { label: "ゲスト一番人気", type: "guest" },
+        { label: "座席ゆったり", type: "guest" }
+      ],
+      desc: "教職員や来校ゲストの利用も多く、学生食堂の賑やかさから少し離れて落ち着いて食事ができるレストラン形式の店舗です。坂を登らずに行けるのも大きな魅力です。",
+      menu: "日替わりランチ御膳・ハンバーグ定食・パスタ（650円〜950円目安）",
+      hours: "11:00 〜 14:30（L.O. 14:00）",
+      crowd: "12:15〜12:45はやや混み合いますが、回転は比較的スムーズです。",
+      routes: {
+        gate: {
+          time: "徒歩 約2分",
+          steps: [
+            "正門（バスロータリー）からキャンパス内へ入り、エスカレーターには乗らずに右手方向へ進みます。",
+            "大きな「神山ホール」の前を通り過ぎ、すぐ隣にあるガラス張りの建物が『並楽館』です。",
+            "建物入口から階段またはエレベーターで2階へ上がるとすぐ入口があります。"
+          ]
+        },
+        kamiyama: {
+          time: "徒歩 約1分",
+          steps: [
+            "神山ホールの正面玄関を出て、左手（正門とは逆方向）へ進みます。",
+            "すぐ隣接している建物が『並楽館』です（徒歩30秒ほど）。",
+            "建物内の階段またはエレベーターで2階へ上がってください。"
+          ]
+        },
+        shinri: {
+          time: "徒歩 約6分",
+          steps: [
+            "真理館・雄飛館前の広場から、中段エリアへ降りる階段または建物内エレベーターで下へ向かいます。",
+            "ピロティ（吹き抜け広場）を抜け、正面に見える長い下りエスカレーターで正門レベルまで降ります。",
+            "エスカレーターを降りたら左手へ進み、神山ホールの奥隣の『並楽館』2階へお上がりください。"
+          ]
+        }
+      }
+    },
+    {
+      id: "spot-libre",
+      num: "2",
+      name: "メインダイニング リブレ",
+      building: "総合体育館・食堂棟エリア 1階",
+      tags: [
+        { label: "メニュー豊富", type: "fast" },
+        { label: "京産大の定番", type: "guest" }
+      ],
+      desc: "バランスの良い和洋定食からカレー、小鉢まで種類が豊富な大型食堂。明るく開放的な空間で、短時間でもしっかり栄養のあるランチをとりたい方に最適です。",
+      menu: "季節の彩り定食・チキン南蛮・特製カレー（450円〜700円目安）",
+      hours: "11:00 〜 15:00",
+      crowd: "12:15〜12:50は学生の列ができます。12:00前の入店がおすすめです。",
+      routes: {
+        gate: {
+          time: "徒歩 約3分",
+          steps: [
+            "正門から入り、正面に見える屋根付きの「長いエスカレーター」に乗って上へ上がります。",
+            "エスカレーターを降りてすぐ正面〜左手に広がる吹き抜け空間（ピロティ）を進みます。",
+            "「LIBRE（リブレ）」の看板が掲げられたガラス扉が入口です。"
+          ]
+        },
+        kamiyama: {
+          time: "徒歩 約4分",
+          steps: [
+            "神山ホールを出て右へ進み、正門ロータリー手前の「長いエスカレーター」に乗ります。",
+            "エスカレーター終点で降りたら、道なりに真っすぐピロティ（屋根付き通路）を進みます。",
+            "左手に見える大きなガラス張りの食堂が『リブレ』です。"
+          ]
+        },
+        shinri: {
+          time: "徒歩 約3分",
+          steps: [
+            "真理館・雄飛館エリアから「並楽館・正門方面」の案内表示に従って下り階段（または連絡通路）を降ります。",
+            "中段広場の吹き抜け（ピロティ）に出たら右手へ進みます。",
+            "長いエスカレーターの乗り口手前にある大きな食堂が『リブレ』です。"
+          ]
+        }
+      }
+    },
+    {
+      id: "spot-cafe",
+      num: "3",
+      name: "雄飛館 カフェ＆ベーカリーラウンジ",
+      building: "雄飛館 1階（講義棟エリア）",
+      tags: [
+        { label: "カフェ・軽食", type: "cafe" },
+        { label: "打ち合わせ・PC作業可", type: "guest" }
+      ],
+      desc: "焼きたてパンやサンドイッチ、挽きたてコーヒーが楽しめるカフェスペース。講演前の資料確認や、軽く済ませたいランチ、食後のコーヒーブレイクに便利です。",
+      menu: "厚切りカツサンドセット・焼き立てクロワッサン・ブレンドコーヒー（350円〜650円目安）",
+      hours: "8:30 〜 17:00",
+      crowd: "12:15〜12:45はテイクアウト購入で混み合いますが、13時以降は比較的静かです。",
+      routes: {
+        gate: {
+          time: "徒歩 約6分",
+          steps: [
+            "正門正面の「長いエスカレーター」で中段エリアまで上がります。",
+            "ピロティを真っすぐ抜け、正面奥にある階段または「真理館」内のエレベーターでさらに上段フロアへ上がります。",
+            "上段広場に出て左手にあるレンガ調の建物『雄飛館』の1階路面に入口があります。"
+          ]
+        },
+        kamiyama: {
+          time: "徒歩 約7分",
+          steps: [
+            "神山ホールから正門方向へ戻り、長いエスカレーターで中段エリアへ上がります。",
+            "中段広場を奥へ進み、連絡階段または真理館エレベーターで上段の講義棟エリアへ移動します。",
+            "広場に面した『雄飛館』1階のガラス張りカフェが目印です。"
+          ]
+        },
+        shinri: {
+          time: "徒歩 約1分",
+          steps: [
+            "真理館の正面玄関を出て、すぐ隣に並んでいる建物が『雄飛館』です。",
+            "屋外のウッドデッキ（広場）に面した1階にカフェの入口が直接見えています。"
+          ]
+        }
+      }
+    },
+    {
+      id: "spot-noodle",
+      num: "4",
+      name: "和食・麺処 むすび",
+      building: "中段キャンパス広場 奥（10号館近く）",
+      tags: [
+        { label: "提供スピード抜群", type: "fast" },
+        { label: "出汁うどん・丼", type: "fast" }
+      ],
+      desc: "注文から提供までが非常にスピーディーな麺類・丼もの専門店。京風の優しいお出汁のうどんや蕎麦、ミニ丼セットなど、限られた休憩時間でサッと済ませたい時に重宝します。",
+      menu: "きつねうどん＆炊き込みご飯セット・天ぷらそば・親子丼（400円〜600円目安）",
+      hours: "11:00 〜 14:30",
+      crowd: "回転が非常に早いため、昼休みでも5〜10分程度で着席できることが多いです。",
+      routes: {
+        gate: {
+          time: "徒歩 約4分",
+          steps: [
+            "正門正面の「長いエスカレーター」で中段エリアへ上がります。",
+            "食堂リブレの前を通り過ぎ、屋根付きピロティをさらに奥へ真っすぐ進みます。",
+            "突き当たり手前、右手に和風の暖簾（のれん）がかかった入口が見えます。"
+          ]
+        },
+        kamiyama: {
+          time: "徒歩 約5分",
+          steps: [
+            "神山ホールから正門側の長いエスカレーターに乗り、中段エリアへ上がります。",
+            "ピロティを道なりに奥へ約80mほど直進します。",
+            "右手の和風デザインの店舗が『麺処 むすび』です。"
+          ]
+        },
+        shinri: {
+          time: "徒歩 約2分",
+          steps: [
+            "真理館・雄飛館の間にある連絡階段を1フロア分下へ降ります。",
+            "階段を降りてすぐ左手にある和風の暖簾がかかった建物が店舗です。"
+          ]
+        }
+      }
+    }
+  ];
+
+  let currentOrigin = "gate";
+  let focusedSpotId = null;
+
+  function renderSpots() {
+    const listEl = document.getElementById("spotList");
+    listEl.innerHTML = "";
+
+    spotsData.forEach(spot => {
+      const route = spot.routes[currentOrigin];
+      const tagsHtml = spot.tags.map(t => `<span class="tag tag-${t.type}">${t.label}</span>`).join("");
+      const stepsHtml = route.steps.map(s => `<li>${s}</li>`).join("");
+
+      const card = document.createElement("article");
+      card.className = "spot-card" + (focusedSpotId === spot.id ? " highlighted" : "");
+      card.id = spot.id;
+      card.innerHTML = `
+        <div class="spot-header">
+          <div class="spot-header-main">
+            <div class="spot-tags">${tagsHtml}</div>
+            <h3 class="spot-name">${spot.num}. ${spot.name}</h3>
+            <div class="spot-building">📍 場所：${spot.building}</div>
+          </div>
+          <button type="button" class="show-on-map-btn" onclick="focusSpotOnMap('${spot.id}')">🗺️ 地図でルートを見る</button>
+        </div>
+        <div class="spot-body">
+          <p class="spot-desc">${spot.desc}</p>
+          <div class="info-grid">
+            <div class="info-item">
+              <strong>おすすめ・予算目安</strong>
+              ${spot.menu}
+            </div>
+            <div class="info-item">
+              <strong>営業時間</strong>
+              ${spot.hours}
+            </div>
+            <div class="crowd-alert">
+              🕒 混雑目安：${spot.crowd}
+            </div>
+          </div>
+          <div class="route-box">
+            <div class="route-header">
+              <span class="route-from">🚶 ${originConfig[currentOrigin].label}</span>
+              <span class="route-time">${route.time}</span>
+            </div>
+            <ol class="route-steps">
+              ${stepsHtml}
+            </ol>
+          </div>
+        </div>
+      `;
+      listEl.appendChild(card);
+    });
+  }
+
+  function updateSvgMap() {
+    const origin = originConfig[currentOrigin];
+    const badge = document.getElementById("activeOriginBadge");
+    badge.setAttribute("transform", `translate(${origin.x}, ${origin.y})`);
+
+    ["gate", "kamiyama", "shinri"].forEach(key => {
+      const rect = document.querySelector(`#node-origin-${key} rect`);
+      if (rect) {
+        rect.setAttribute("fill", key === currentOrigin ? "#1e293b" : "#475569");
+        rect.setAttribute("stroke", key === currentOrigin ? "#e03131" : "#ffffff");
+        rect.setAttribute("stroke-width", key === currentOrigin ? "3" : "2");
+      }
+    });
+
+    spotsData.forEach(spot => {
+      const box = document.getElementById(`box-${spot.id}`);
+      if (box) {
+        const isSelected = focusedSpotId === spot.id;
+        box.setAttribute("stroke", isSelected ? "#e03131" : "#ffffff");
+        box.setAttribute("stroke-width", isSelected ? "3.5" : "2.5");
+      }
+    });
+
+    const routeLayer = document.getElementById("routeLayer");
+    routeLayer.innerHTML = "";
+
+    const routesForOrigin = svgRoutes[currentOrigin];
+    const statusText = document.getElementById("mapStatusText");
+    const clearBtn = document.getElementById("clearRouteBtn");
+
+    if (focusedSpotId && routesForOrigin[focusedSpotId]) {
+      const targetSpot = spotsData.find(s => s.id === focusedSpotId);
+      const pathD = routesForOrigin[focusedSpotId];
+
+      const bgLine = document.createElementNS("http://www.w3.org/2000/svg", "path");
+      bgLine.setAttribute("d", pathD);
+      bgLine.setAttribute("fill", "none");
+      bgLine.setAttribute("stroke", "#ffffff");
+      bgLine.setAttribute("stroke-width", "8");
+      bgLine.setAttribute("stroke-linecap", "round");
+      bgLine.setAttribute("stroke-linejoin", "round");
+      routeLayer.appendChild(bgLine);
+
+      const fgLine = document.createElementNS("http://www.w3.org/2000/svg", "path");
+      fgLine.setAttribute("d", pathD);
+      fgLine.setAttribute("fill", "none");
+      fgLine.setAttribute("stroke", "#e03131");
+      fgLine.setAttribute("stroke-width", "4.5");
+      fgLine.setAttribute("stroke-linecap", "round");
+      fgLine.setAttribute("stroke-linejoin", "round");
+      fgLine.setAttribute("class", "route-path-anim");
+      fgLine.setAttribute("marker-end", "url(#arrowRed)");
+      routeLayer.appendChild(fgLine);
+
+      statusText.textContent = `🚩 ${origin.name} → ${targetSpot.num}. ${targetSpot.name}（${targetSpot.routes[currentOrigin].time}）`;
+      clearBtn.style.display = "inline-block";
+    } else {
+      Object.values(routesForOrigin).forEach(pathD => {
+        const line = document.createElementNS("http://www.w3.org/2000/svg", "path");
+        line.setAttribute("d", pathD);
+        line.setAttribute("fill", "none");
+        line.setAttribute("stroke", "#e03131");
+        line.setAttribute("stroke-width", "2.5");
+        line.setAttribute("stroke-dasharray", "5,5");
+        line.setAttribute("opacity", "0.45");
+        routeLayer.appendChild(line);
+      });
+
+      statusText.textContent = `🚩 出発地：${origin.name}（番号をタップでルート強調）`;
+      clearBtn.style.display = "none";
+    }
+  }
+
+  function selectSpotFromMap(spotId) {
+    focusedSpotId = spotId;
+    updateSvgMap();
+    renderSpots();
+    const cardEl = document.getElementById(spotId);
+    if (cardEl) {
+      cardEl.scrollIntoView({ behavior: "smooth" });
+    }
+  }
+
+  function focusSpotOnMap(spotId) {
+    focusedSpotId = spotId;
+    updateSvgMap();
+    renderSpots();
+    const mapEl = document.getElementById("mapSection");
+    if (mapEl) {
+      mapEl.scrollIntoView({ behavior: "smooth" });
+    }
+  }
+
+  document.getElementById("clearRouteBtn").addEventListener("click", () => {
+    focusedSpotId = null;
+    updateSvgMap();
+    renderSpots();
+  });
+
+  document.querySelectorAll(".origin-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".origin-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      currentOrigin = btn.dataset.origin;
+      updateSvgMap();
+      renderSpots();
+    });
+  });
+
+  updateSvgMap();
+  renderSpots();
+</script>
+
+</body>
+</html>
